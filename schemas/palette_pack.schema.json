@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PixelSprite palette report",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "palettes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "colors": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9A-F]{6}$"
+            },
+            "maxItems": 256
+          },
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "\\.[gG][pP][lL]$|\\.[hH][eE][xX]$"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "name",
+          "colors",
+          "files"
+        ]
+      }
+    }
+  },
+  "required": [
+    "count",
+    "palettes"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "forest-potion",
+  "kind": "potion",
+  "palette": "cozy-pastel",
+  "roles": [
+    0,
+    6,
+    7,
+    5
+  ],
+  "scale": 1
+}

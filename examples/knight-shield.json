@@ -1,0 +1,12 @@
+{
+  "name": "knight-shield",
+  "kind": "shield",
+  "palette": "nes-inspired",
+  "roles": [
+    0,
+    8,
+    2,
+    15
+  ],
+  "scale": 1
+}

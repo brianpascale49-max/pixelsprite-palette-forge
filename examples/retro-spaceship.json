@@ -1,0 +1,12 @@
+{
+  "name": "retro-spaceship",
+  "kind": "ship",
+  "palette": "cyberpunk-neon",
+  "roles": [
+    0,
+    5,
+    9,
+    11
+  ],
+  "scale": 1
+}
