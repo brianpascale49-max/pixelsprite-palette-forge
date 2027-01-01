@@ -89,10 +89,31 @@ input[type=checkbox]:checked:before{transform:translateX(15px);background:#32244
 .buttons{margin-top:15px}
 .buttons button{flex:1;min-height:44px;padding-inline:5px}
 .caption{display:block;text-align:center;font:12px/1.5 "Segoe UI",sans-serif;margin-top:13px}
+.pro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+button[data-lock]{font-size:12px;font-weight:600;min-height:33px;padding:6px 8px;gap:5px;color:#d6cff0;background:#232036;border:1px dashed #5d5280;border-radius:7px;justify-content:flex-start}
+button[data-lock]:hover{border-style:solid;border-color:var(--gold);background:#2e2845;color:#fff7e0}
+button[data-lock] .icon{width:13px;height:13px;color:var(--gold)}
+.pro-tag{margin-left:auto;font:700 9px/1 var(--mono);letter-spacing:.6px;padding:2px 4px;border-radius:3px;color:#2e1d0a;background:var(--gold)}
+.pro-inline{margin-top:8px;width:100%}
 .banner{padding:15px 18px;margin:20px 0;background:#272339;border:1px solid #463d61;border-radius:9px;font-size:14px;color:var(--soft);flex-wrap:wrap}
 .banner b{color:#f2e9ff}
 a{color:var(--lilac);font-weight:600;text-underline-offset:3px}
 #notice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;padding:12px 20px;color:var(--night);background:#fff3c5;font-weight:600;border-radius:8px;z-index:5;box-shadow:0 2px 16px #0005}
+#exportToast{position:fixed;bottom:18px;right:18px;width:min(380px,calc(100vw - 28px));padding:13px 15px;background:#242038;border:1px solid #6b5b95;border-radius:10px;box-shadow:0 12px 36px #05040bcc;z-index:8;font-size:13px;line-height:1.45;color:#e9e3ff}
+#exportToast .toast-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+#exportToast strong{color:var(--gold);font-size:13px}
+#exportToast p{color:#cdc6e6;margin:0 0 9px;font-size:12.5px}
+#exportToast .toast-links{display:flex;flex-wrap:wrap;gap:8px}
+#exportToast .toast-links a{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:6px;text-decoration:none}
+#exportToast .toast-links a.cta-bundle{background:var(--gold);color:#2e1d0a}
+#exportToast .toast-links a.cta-single{background:#342e4f;color:#e6dcff;border:1px solid #594f80}
+#exportToast .toast-close{min-height:24px;min-width:24px;padding:0;background:transparent;border:0;color:var(--soft);font-size:17px;line-height:1}
+#exportToast .toast-close:hover{color:#fff}
+dialog a.primary-cta{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;margin-top:18px;border-radius:8px;background:var(--gold);color:#2e1d0a;font-weight:700;text-decoration:none;border:1px solid #ffd691}
+dialog a.primary-cta:hover{filter:brightness(1.08)}
+dialog .upgrade-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+dialog .upgrade-alt{display:inline-block;margin-top:12px;font-size:13px}
+dialog .upgrade-note{font-size:12.5px;color:var(--soft)}
 body.drag:after{position:fixed;content:"Drop your artwork here";inset:10px;background:#19152ee8;border:3px dashed var(--lilac);display:grid;place-items:center;font-size:24px;pointer-events:none}
 dialog{width:min(530px,95vw);padding:22px}
 dialog p{color:#d7d1eb;margin-top:14px}
@@ -125,6 +146,7 @@ dialog::backdrop{background:#100c20c9}
 <symbol id="uploadIcon" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 16V3m-6 6 6-6 6 6"/></symbol>
 <symbol id="saveIcon" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></symbol>
 <symbol id="tuneIcon" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="lockIcon" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></symbol>
 </svg>
 <header><div class="wrap row">
   <div class="brand"><svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true" shape-rendering="crispEdges">
@@ -164,7 +186,7 @@ dialog::backdrop{background:#100c20c9}
         <div class="row"><label for="palette">Palette</label><small id="count"></small></div>
         <select id="palette"></select>
         <div id="swatches" aria-label="Palette colors"></div>
-        
+        <button type="button" class="pro-inline" data-lock title="Unlock 16 palettes with GPL/HEX export in Full Edition"><svg class="icon"><use href="#lockIcon"/></svg>16 Palettes + .GPL<span class="pro-tag">PRO</span></button>
       </div>
       <div class="block toggles">
         <label>Ordered dithering <small>Bayer 4x4</small><input type="checkbox" id="dither" checked></label>
@@ -175,13 +197,37 @@ dialog::backdrop{background:#100c20c9}
       <div class="block export">
         <div class="row"><h2>Export PNG</h2><small id="resultSize"></small></div>
         <div class="buttons"><button id="one" class="primary"><svg class="icon"><use href="#saveIcon"/></svg>Export 1x PNG</button><button id="four">Export 4x PNG</button></div>
+        <div class="pro-grid">
+          <button type="button" data-lock title="Pack a folder of sprites into one atlas in Full Edition"><svg class="icon"><use href="#lockIcon"/></svg>Batch Atlas<span class="pro-tag">PRO</span></button>
+          <button type="button" data-lock title="Export Godot 4 and Unity atlas data in Full Edition"><svg class="icon"><use href="#lockIcon"/></svg>Godot / Unity<span class="pro-tag">PRO</span></button>
+          <button type="button" data-lock title="Save and reload editable sprite projects in Full Edition" style="grid-column:1/-1"><svg class="icon"><use href="#lockIcon"/></svg>Editable Project Save<span class="pro-tag">PRO</span></button>
+        </div>
         <small class="caption">No watermark &middot; Your files stay on this device</small>
       </div>
     </aside>
   </div>
   <div class="row banner"><span><b>Full Edition · Winter Sale -40% (ends Jan 5)</b> &nbsp; Standard $9 → <b>$5.40</b> &middot; Studio $19 → <b>$11.40</b></span><span><a href="https://itch.io/s/249281/winter-sale-2026" target="_blank" rel="noopener noreferrer">3-in-1 Bundle $15 (Save 50%) &#8599;</a> &nbsp; &middot; &nbsp; <a href="https://relaycraftstudio.gumroad.com/l/pixelsprite-palette-forge/ICEBREAK40?utm_source=github_pages&amp;utm_medium=webapp&amp;utm_campaign=icebreak_7d" target="_blank" rel="noopener noreferrer">Gumroad -40% &#8599;</a></span></div>
   <div id="notice" role="status" hidden></div>
+  <div id="exportToast" role="status" aria-live="polite" hidden>
+    <div class="toast-head"><strong id="exportToastTitle">Exported PNG</strong><button type="button" class="toast-close" id="exportToastClose" aria-label="Dismiss upgrade tip">&times;</button></div>
+    <p>Winter Sale 2026 ends Jan 5, 2027. Unlock batch sprite sheets, 16 palettes &amp; Godot/Unity exports:</p>
+    <div class="toast-links">
+      <a class="cta-bundle" href="https://itch.io/s/249281/winter-sale-2026" target="_blank" rel="noopener noreferrer">3-in-1 Bundle $15 (-50%) &#8599;</a>
+      <a class="cta-single" href="https://relaycraftstudio.gumroad.com/l/pixelsprite-palette-forge/ICEBREAK40?utm_source=github_pages&amp;utm_medium=webapp&amp;utm_campaign=icebreak_7d" target="_blank" rel="noopener noreferrer">Gumroad $5.40 (-40%) &#8599;</a>
+    </div>
+  </div>
 </main>
+<dialog id="upgrade">
+  <form method="dialog">
+    <div class="upgrade-head"><h2>Unlock Full Sprite &amp; Palette Forge</h2><button class="quiet">Close</button></div>
+    <p>Keep exporting clean single PNGs free right here. Upgrade when you need batch sheets, engine files and editable palettes.</p>
+    <p><b>Standard &middot; $9 &rarr; $5.40</b><br>Batch-pack folders into a transparent sprite atlas, edit 16 palettes (.hex/.gpl), export Godot 4 &amp; Unity frame data, and save/load editable projects.</p>
+    <p><b>Commercial Studio &middot; $19 &rarr; $11.40</b><br>Everything in Standard plus team and client commercial rights.</p>
+    <p class="upgrade-note">Winter Sale 2026 ends Jan 5, 2027. Save 50% on all 3 tools in the itch.io bundle, or use code <b>ICEBREAK40</b> for 40% off on Gumroad.</p>
+    <a class="primary-cta" href="https://itch.io/s/249281/winter-sale-2026" target="_blank" rel="noopener noreferrer">3-in-1 Bundle $15 (Save 50%) &#8599;</a>
+    <a class="upgrade-alt" href="https://relaycraftstudio.gumroad.com/l/pixelsprite-palette-forge/ICEBREAK40?utm_source=github_pages&amp;utm_medium=webapp&amp;utm_campaign=icebreak_7d" target="_blank" rel="noopener noreferrer">Or get this tool -40% on Gumroad (ICEBREAK40) &#8599;</a>
+  </form>
+</dialog>
 <dialog id="guide"><form method="dialog"><div class="row"><h2>Make your first sprite</h2><button>Close</button></div>
 <p>Pick a sample or drop your artwork onto the page. Drag the gold line to compare, or switch off Split view to see the whole sprite.</p>
 <p>Pixel size sets how many source pixels form one output pixel. Try 2x for fine detail or 12x for a chunky silhouette. Nearest neighbor samples one point per cell. Turn it off for smoother color averaging.</p>
@@ -361,7 +407,13 @@ const canvas=(w,h)=>Object.assign(document.createElement("canvas"),{width:w,heig
 const bytes=h=>h.match(/[\da-f]{2}/ig).map(v=>parseInt(v,16));
 const bayer=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
 const samples=[["shield","Knight Shield"],["potion","Forest Potion"],["ship","Retro Spaceship"]];
-let source, current, colors, timer, loadToken=0, background=0, redraw=()=>{};
+let source, current, colors, timer, toastTimer, loadToken=0, background=0, redraw=()=>{};
+function showExportToast(name) {
+  $("exportToastTitle").textContent="Saved "+name;
+  $("exportToast").hidden=false;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>$("exportToast").hidden=true,10000);
+}
 function message(text) {
   $("notice").textContent=text;
   $("notice").hidden=false;
@@ -375,6 +427,7 @@ function save(blob,name) {
   link.download=name;
   link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),20000);
+  showExportToast(name);
 }
 function png(image,name,scale=1) {
   const out=canvas(image.width*scale,image.height*scale);
@@ -532,6 +585,9 @@ function start() {
   };
   $("backdrop").onclick=()=>$("stage").style.background=["","#f9f3ff","#141220"][++background%3];
   $("help").onclick=()=>$("guide").showModal();
+  $("exportToastClose").onclick=()=>$("exportToast").hidden=true;
+  for(const el of document.querySelectorAll("[data-lock]")) el.onclick=()=>$("upgrade").showModal();
+  $("upgrade").onclick=e=>{if(e.target===$("upgrade")) $("upgrade").close()};
   for(const [id,n] of [["one",1],["four",4]]) $(id).onclick=()=>{
     const base=current.replace(/\.[^.]+$/,"").replace(/[^a-z0-9_-]+/ig,"-").slice(0,70);
     png($("after"),base+"-"+n+"x.png",n);
